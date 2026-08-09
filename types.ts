@@ -14,7 +14,7 @@ export interface Tour {
 export interface Testimonial {
   quote: string;
   name: string;
-  image: string;
+  image?: string;       // Optional — omit to show an initials avatar instead
   tripCountry?: string; // Country of the trip experience
   tripDate?: string;    // Date or range of the trip
   rating?: number;      // 1-5 star rating

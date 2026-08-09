@@ -103,7 +103,7 @@ const Footer: React.FC = () => {
                 <div className="w-8 h-8 bg-earth-500 rounded-full flex items-center justify-center">
                   <FaMapMarkerAlt className="text-white text-sm" />
                 </div>
-                <span className="text-white/80">Cape Town, South Africa</span>
+                <span className="text-white/80">Windhoek, Namibia</span>
               </div>
             </div>
           </div>
@@ -116,10 +116,13 @@ const Footer: React.FC = () => {
               &copy; {new Date().getFullYear()} Now Now Tours & Safaris. All Rights Reserved. Made with ❤️ for Africa.
             </p>
             <div className="flex gap-6 text-sm">
-              <a href="#privacy" className="text-white/60 hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#terms" className="text-white/60 hover:text-white transition-colors">Terms of Service</a>
+              <Link to="/privacy-policy" className="text-white/60 hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-white/60 hover:text-white transition-colors">Terms of Service</Link>
             </div>
           </div>
+          <p className="text-white/40 text-xs text-center md:text-left mt-4">
+            Website designed &amp; developed by ID8 Technologies.
+          </p>
         </div>
       </div>
     </footer>

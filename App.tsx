@@ -11,6 +11,7 @@ import Contact from './components/Contact';
 import Downloads from './components/Downloads';
 import Footer from './components/Footer';
 import AIChat from './components/AIChat';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 // Page imports
 import GalleryPage from './pages/Gallery';
@@ -64,6 +65,7 @@ const App: React.FC = () => {
         </Routes>
         <Footer />
         <AIChat />
+        <FloatingWhatsApp />
       </div>
     </BrowserRouter>
   );

@@ -10,20 +10,12 @@ export const HERO_IMAGES = [
   '/images/hero/4.jpg'
 ];
 
-// Helper to construct local tour image paths.
-const localTourImages = (slug: string, count: number, remoteFallback: string[]): string[] => {
-  const local = Array.from({ length: count }).map((_, i) => `/images/tours/${slug}/${i + 1}.jpg`);
-  // We always return local paths; remoteFallback retained only for reference during migration.
-  return local;
-};
-
 export const TOURS_DATA: Tour[] = [
   {
-    images: localTourImages('zanzibar-getaway', 3, [
-      'https://images.unsplash.com/photo-1547036967-23d11aacaee0?auto=format&fit=crop&w=2070&q=80',
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/small-cards/Jet Ski Zanzi Bar.jpg',
+      '/images/small-cards/olga-budko-Zanzibar.jpg',
+    ],
     name: 'Zanzibar Getaway',
     slug: 'zanzibar-getaway',
     flyerUrl: '/flyers/zanzibar-getaway.pdf',
@@ -34,11 +26,11 @@ export const TOURS_DATA: Tour[] = [
     upcomingDates: ['30 Jun - 06 Jul', '13 - 19 Dec'],
   },
   {
-    images: localTourImages('cape-town-adventure', 3, [
-      'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/small-cards/CPT.jpg',
+      '/images/small-cards/CPT 2.jpg',
+      '/images/small-cards/Capetown Camps Bay.jpg',
+    ],
     name: 'Cape Town Adventure',
     slug: 'cape-town-adventure',
     flyerUrl: '/flyers/cape-town-adventure.pdf',
@@ -50,11 +42,9 @@ export const TOURS_DATA: Tour[] = [
     extras: { dinner: 'own cost' },
   },
   {
-    images: localTourImages('lubango-wonders', 3, [
-      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/small-cards/Tunduvala Angola.jpg',
+    ],
     name: 'Lubango Wonders',
     slug: 'lubango-wonders',
     flyerUrl: '/flyers/lubango-wonders.pdf',
@@ -65,11 +55,10 @@ export const TOURS_DATA: Tour[] = [
     upcomingDates: ['30 Apr - 05 May', '28 Sep - 03 Oct'],
   },
   {
-    images: localTourImages('victoria-falls', 3, [
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1539650116574-75c0c6d73c6e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/hero/Victoria Falls.jpg',
+      '/images/hero/An aerial view of the victoria falls in zimbabwe.jpg',
+    ],
     name: 'Victoria Falls',
     slug: 'victoria-falls',
     flyerUrl: '/flyers/victoria-falls.pdf',
@@ -80,9 +69,10 @@ export const TOURS_DATA: Tour[] = [
     upcomingDates: ['29 Jun - 05 Jul', '21 - 27 Dec'],
   },
   {
-    images: localTourImages('lesotho-highlands-escape', 3, [
-      'https://images.unsplash.com/photo-1508264165352-c5c0b6b9c1d6?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/small-cards/Lesotho.jpg',
+      '/images/small-cards/Lesotho 1.jpg',
+    ],
     name: 'Lesotho Highlands Escape',
     slug: 'lesotho-highlands-escape',
     flyerUrl: '/flyers/lesotho-highlands-escape.pdf',
@@ -93,9 +83,11 @@ export const TOURS_DATA: Tour[] = [
     upcomingDates: ['29 Jul - 04 Aug'],
   },
   {
-    images: localTourImages('bali-cultural-adventure', 3, [
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
-    ]),
+    images: [
+      '/images/small-cards/Bali Top view.jpg',
+      '/images/small-cards/Bali Top view 2.jpg',
+      '/images/small-cards/Bali Nusa pendia Island.jpg',
+    ],
     name: 'Bali Cultural & Adventure',
     slug: 'bali-cultural-adventure',
     flyerUrl: '/flyers/bali-cultural-adventure.pdf',
@@ -106,9 +98,10 @@ export const TOURS_DATA: Tour[] = [
     upcomingDates: ['01 - 07 Oct', '01 - 07 Dec'],
   },
   {
-    images: localTourImages('maldives-seaside-retreat', 3, [
-      'https://images.unsplash.com/photo-1505765052456-7f3b2aedf5d0?auto=format&fit=crop&w=800&q=80'
-    ]),
+    // TODO: placeholder image (borrowed from Cape Town) until real Maldives photos are supplied
+    images: [
+      '/images/small-cards/sunset--cruise-cape-town.jpg',
+    ],
     name: 'Maldives Seaside Retreat',
     slug: 'maldives-seaside-retreat',
     flyerUrl: '/flyers/maldives-seaside-retreat.pdf',
@@ -122,14 +115,37 @@ export const TOURS_DATA: Tour[] = [
 
 export const TESTIMONIALS_DATA: Testimonial[] = [
   {
-    quote: 'Now Now Tours & Safaris made our dream trip to Cape Town a reality. Every detail was perfect, and our guide was phenomenal. Truly an unforgettable experience!',
-    name: 'Aisha & Mohammed',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80', // Happy couple
+    quote: 'Travel planning was excellent from start to finish, and the wine tasting was the highlight of our Cape Town trip. A great overall experience.',
+    name: 'Visto Kadila',
+    tripCountry: 'Cape Town',
+    tripDate: '28 Dec 2025 - 2 Jan 2026',
+    rating: 4,
   },
   {
-    quote: 'The Zanzibar getaway was pure magic. Safe, seamless, and so much fun. I felt completely looked after. Highly recommend this amazing company!',
-    name: 'Samantha G.',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80', // Smiling woman
+    quote: "Cape Town was wonderful — the shopping was definitely my favourite part of the trip!",
+    name: 'Anonymous Traveler',
+    tripCountry: 'Cape Town',
+    tripDate: 'Dec 2025',
+  },
+  {
+    quote: 'Camps Bay and Table Mountain were absolute highlights of our Cape Town trip.',
+    name: 'Anonymous Traveler',
+    tripCountry: 'Cape Town',
+    tripDate: 'Dec 2025',
+  },
+  {
+    quote: 'An excellent trip overall — the boat cruise and the breakfasts were the best part of our Cape Town adventure.',
+    name: 'Anonymous Traveler',
+    tripCountry: 'Cape Town',
+    tripDate: '28 Dec 2025 - 2 Jan 2026',
+    rating: 5,
+  },
+  {
+    quote: 'Everything was excellent — from the planning to the staff service. Camps Bay and the Waterfront activities were the highlights of our trip!',
+    name: 'Awalistus Johanna',
+    tripCountry: 'Cape Town',
+    tripDate: 'Dec 2025',
+    rating: 5,
   },
 ];
 

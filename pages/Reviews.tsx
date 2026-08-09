@@ -107,7 +107,7 @@ const Reviews: React.FC = () => {
             <h2 className="mb-4 font-semibold">Ready to Create Your Own Story?</h2>
             <p className="text-lg mb-6">Join thousands of happy travelers and experience Africa like never before</p>
             <a
-              href="https://wa.me/264812297409?text=Hi! I want to book a tour"
+              href="https://wa.me/264814525199?text=Hi NowNow Tours & Safaris, I want to book a tour."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-8 py-3 bg-white text-sunset-500 rounded-lg font-semibold hover:bg-gray-100 transition-colors"

@@ -124,7 +124,7 @@ const Resources: React.FC = () => {
               Can't find what you're looking for? Contact us on WhatsApp and we'll send you any additional resources you need.
             </p>
             <a
-              href="https://wa.me/264812297409?text=Hi! I need travel resources"
+              href="https://wa.me/264814525199?text=Hi NowNow Tours & Safaris, I need some travel resources."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-white text-safari-700 rounded-lg font-semibold hover:bg-gray-100 transition-colors"

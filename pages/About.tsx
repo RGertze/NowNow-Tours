@@ -223,7 +223,7 @@ const AboutPage: React.FC = () => {
               Chat with us on WhatsApp for instant support, custom packages, and more information about our upcoming tours. Let's make your dream trip a reality!
             </p>
             <a
-              href="https://wa.me/264812297409?text=Hi! I'd like to learn more about Now Now Tours"
+              href="https://wa.me/264814525199?text=Hi NowNow Tours & Safaris, I'd like to learn more about your tours."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-white text-safari-700 font-bold rounded-full shadow-2xl hover:shadow-3xl hover:scale-105 transition-all"

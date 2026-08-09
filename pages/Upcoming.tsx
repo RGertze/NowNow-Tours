@@ -4,7 +4,49 @@ import { TOURS_DATA } from '../constants';
 import smallCards from '../content/small-cards.json';
 import cardMapJson from '../content/tour-card-images.json';
 
+const MONTHS: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+// Parses date-range strings like "30 Jun - 06 Jul", "13 - 19 Dec", "30 Dec - 04 Jan 27"
+const parseDateRangeEnd = (range: string, refYear: number): Date | null => {
+  const [rawStart, rawEnd] = range.split('-').map((s) => s.trim());
+  if (!rawStart || !rawEnd) return null;
+
+  const partRegex = /^(\d{1,2})(?:\s+([A-Za-z]{3}))?(?:\s+(\d{2,4}))?$/;
+  const startMatch = rawStart.match(partRegex);
+  const endMatch = rawEnd.match(partRegex);
+  if (!startMatch || !endMatch || !endMatch[2]) return null;
+
+  const startMonth = startMatch[2] ? MONTHS[startMatch[2]] : MONTHS[endMatch[2]];
+  const endMonth = MONTHS[endMatch[2]];
+  if (startMonth === undefined || endMonth === undefined) return null;
+
+  const endYear = endMatch[3]
+    ? (endMatch[3].length === 2 ? 2000 + parseInt(endMatch[3], 10) : parseInt(endMatch[3], 10))
+    : (endMonth < startMonth ? refYear + 1 : refYear);
+
+  return new Date(endYear, endMonth, parseInt(endMatch[1], 10), 23, 59, 59);
+};
+
+// Returns only date ranges that haven't ended yet. Unparseable strings are kept as-is.
+const upcomingOnly = (dates: string[] | undefined): string[] => {
+  if (!dates || dates.length === 0) return [];
+  const now = new Date();
+  const refYear = now.getFullYear();
+  return dates.filter((range) => {
+    const end = parseDateRangeEnd(range, refYear);
+    return end === null || end >= now;
+  });
+};
+
 const Upcoming: React.FC = () => {
+  const visibleTours = TOURS_DATA.filter((tour) => {
+    if (!tour.upcomingDates || tour.upcomingDates.length === 0) return true; // no dates set yet
+    return upcomingOnly(tour.upcomingDates).length > 0;
+  });
+
   return (
     <div className="min-h-screen py-20 px-4">
       <div className="max-w-6xl mx-auto">
@@ -21,7 +63,9 @@ const Upcoming: React.FC = () => {
           </p>
 
           <div className="space-y-6">
-            {TOURS_DATA.map((tour, index) => (
+            {visibleTours.map((tour, index) => {
+              const nextDates = upcomingOnly(tour.upcomingDates);
+              return (
               <motion.div
                 key={tour.name}
                 initial={{ opacity: 0, x: -30 }}
@@ -100,16 +144,12 @@ const Upcoming: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      <span className="text-xs bg-sunset-100 text-sunset-700 px-3 py-1 rounded-full font-semibold">
-                        📅 {(tour.upcomingDates && tour.upcomingDates.length) ? tour.upcomingDates[0] : 'Multiple dates available'}
-                      </span>
-                      <span className="text-xs bg-safari-100 text-safari-700 px-3 py-1 rounded-full font-semibold">
-                        👥 Group Tour
-                      </span>
-                      <span className="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">
-                        🏨 Accommodation Included
-                      </span>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 text-sm text-gray-600">
+                      <span>{nextDates.length ? nextDates[0] : 'Dates available on request'}</span>
+                      <span className="text-gray-300">·</span>
+                      <span>Group tour</span>
+                      <span className="text-gray-300">·</span>
+                      <span>Accommodation included</span>
                     </div>
 
                     <div className="flex gap-3 mt-4">
@@ -120,7 +160,7 @@ const Upcoming: React.FC = () => {
                         View Itinerary
                       </button>
                       <a
-                        href={`https://wa.me/264812297409?text=Hi! I want to book ${encodeURIComponent(tour.name)}`}
+                        href={`https://wa.me/264814525199?text=${encodeURIComponent(`Hi NowNow Tours & Safaris, I'm interested in the ${tour.name} trip. Please send me the booking information.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm font-semibold transition-colors"
@@ -131,7 +171,8 @@ const Upcoming: React.FC = () => {
                   </div>
                 </div>
               </motion.div>
-            ))}
+            );
+            })}
           </div>
         </motion.div>
       </div>

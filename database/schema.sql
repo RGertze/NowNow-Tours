@@ -58,19 +58,33 @@ CREATE TABLE IF NOT EXISTS newsletter_subscriptions (
     unsubscribed_at DATETIME
 );
 
--- Testimonials table - stores customer reviews
-CREATE TABLE IF NOT EXISTS testimonials (
+-- Testimonials table - stores customer feedback/reviews.
+-- NOTE: this replaces the earlier simpler version of this table. Nothing in the
+-- codebase reads/writes the old columns yet, so this migration drops and
+-- recreates it. Run this against the live D1 database before deploying:
+--   wrangler d1 execute nownow-tours-db --remote --file=./database/schema.sql
+DROP TABLE IF EXISTS testimonials;
+CREATE TABLE testimonials (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    customer_name TEXT NOT NULL,
-    customer_email TEXT,
-    tour_id INTEGER,
-    rating INTEGER CHECK(rating >= 1 AND rating <= 5),
-    review_text TEXT NOT NULL,
-    customer_image_url TEXT,
-    is_featured BOOLEAN DEFAULT FALSE,
-    is_approved BOOLEAN DEFAULT FALSE,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (tour_id) REFERENCES tours (id)
+    name TEXT NOT NULL,
+    location TEXT,
+    destination TEXT,
+    travel_date TEXT,
+    trip_type TEXT,
+    overall_rating INTEGER CHECK(overall_rating >= 1 AND overall_rating <= 5),
+    travel_planning_rating INTEGER CHECK(travel_planning_rating >= 1 AND travel_planning_rating <= 5),
+    accommodation_rating INTEGER CHECK(accommodation_rating >= 1 AND accommodation_rating <= 5),
+    transport_rating INTEGER CHECK(transport_rating >= 1 AND transport_rating <= 5),
+    activities_rating INTEGER CHECK(activities_rating >= 1 AND activities_rating <= 5),
+    staff_rating INTEGER CHECK(staff_rating >= 1 AND staff_rating <= 5),
+    responsiveness_rating INTEGER CHECK(responsiveness_rating >= 1 AND responsiveness_rating <= 5),
+    favourite_experience TEXT,
+    improvement_feedback TEXT,
+    additional_feedback TEXT,
+    sharing_permission TEXT DEFAULT 'anonymous', -- 'named' or 'anonymous'
+    anonymous BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'pending', -- pending, approved, rejected
+    submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Download tracking table - tracks brochure downloads
@@ -134,5 +148,4 @@ CREATE INDEX IF NOT EXISTS idx_tour_bookings_email ON tour_bookings(customer_ema
 CREATE INDEX IF NOT EXISTS idx_tour_bookings_status ON tour_bookings(status);
 CREATE INDEX IF NOT EXISTS idx_tour_bookings_created ON tour_bookings(created_at);
 CREATE INDEX IF NOT EXISTS idx_contact_messages_status ON contact_messages(status);
-CREATE INDEX IF NOT EXISTS idx_testimonials_approved ON testimonials(is_approved);
-CREATE INDEX IF NOT EXISTS idx_testimonials_featured ON testimonials(is_featured);
+CREATE INDEX IF NOT EXISTS idx_testimonials_status ON testimonials(status);

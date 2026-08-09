@@ -56,7 +56,7 @@ const Custom: React.FC = () => {
 ${formData.additionalInfo}
     `.trim();
 
-    const whatsappUrl = `https://wa.me/264812297409?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/264814525199?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
