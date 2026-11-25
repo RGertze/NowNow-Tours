@@ -23,6 +23,7 @@ import Reviews from './pages/Reviews';
 import Memories from './pages/Memories';
 import Resources from './pages/Resources';
 import Custom from './pages/Custom';
+import Feedback from './pages/Feedback';
 
 const Home: React.FC = () => (
   <main>
@@ -62,6 +63,7 @@ const App: React.FC = () => {
           <Route path="/resources" element={<Resources />} />
           <Route path="/custom" element={<Custom />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/feedback" element={<Feedback />} />
         </Routes>
         <Footer />
         <AIChat />

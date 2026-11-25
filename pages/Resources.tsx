@@ -1,6 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Download, FileText, Map, Clipboard } from 'lucide-react';
+
+const TRAVELLER_DOCS = [
+  {
+    title: 'Indemnity and Travel Agreement',
+    description: 'Every traveller signs this before departure. Travellers under 18 need a parent or guardian to sign too.',
+    file: 'nownow-indemnity-and-travel-agreement.pdf',
+  },
+  {
+    title: 'Pre-Trip Briefing and Packing Checklist',
+    description: 'What to bring, activity by activity, and what to do on departure day.',
+    file: 'nownow-pre-trip-briefing-and-packing-checklist.pdf',
+  },
+  {
+    title: 'Trip Feedback Form',
+    description: 'A printable version of our feedback form, for after your trip.',
+    file: 'nownow-trip-feedback-form.pdf',
+  },
+];
 
 const RESOURCES = [
   {
@@ -68,6 +87,34 @@ const Resources: React.FC = () => {
           <p className="text-lg text-gray-700 mb-12">
             Download helpful guides, packing lists, and travel resources for your African adventure
           </p>
+
+          <section className="mb-14" aria-labelledby="traveller-docs">
+            <h2 id="traveller-docs" className="text-2xl font-semibold text-baobab-800 mb-2">Traveller documents</h2>
+            <p className="text-gray-700 mb-6">Booked on a trip? Download, print and complete these before departure.</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {TRAVELLER_DOCS.map((doc) => (
+                <div key={doc.file} className="bg-white rounded-2xl shadow-lg p-6 flex flex-col">
+                  <div className="w-12 h-12 bg-gradient-to-br from-sunset-400 to-sunset-600 rounded-xl flex items-center justify-center mb-4">
+                    <FileText className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-baobab-800 mb-1">{doc.title}</h3>
+                  <p className="text-gray-600 text-sm mb-5 flex-1">{doc.description}</p>
+                  <a
+                    href={`/downloads/${doc.file}`}
+                    download
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-sunset-500 hover:bg-sunset-600 text-white rounded-lg text-sm font-semibold transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download PDF
+                  </a>
+                </div>
+              ))}
+            </div>
+            <Link to="/feedback" className="mt-6 block bg-gradient-to-br from-safari-500 to-safari-600 text-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <h3 className="text-xl font-semibold mb-1">Back from a trip? Give feedback online</h3>
+              <p className="text-white/90">Five minutes that help us make the next trip better.</p>
+            </Link>
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 prose prose-baobab max-w-none">
             {RESOURCES.map((resource, index) => {

@@ -77,3 +77,7 @@
 /*.woff
   Content-Type: font/woff
   Cache-Control: public, max-age=31536000
+# PDF downloads
+/downloads/*.pdf
+  Content-Type: application/pdf
+  Cache-Control: public, max-age=3600

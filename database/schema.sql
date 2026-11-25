@@ -149,3 +149,19 @@ CREATE INDEX IF NOT EXISTS idx_tour_bookings_status ON tour_bookings(status);
 CREATE INDEX IF NOT EXISTS idx_tour_bookings_created ON tour_bookings(created_at);
 CREATE INDEX IF NOT EXISTS idx_contact_messages_status ON contact_messages(status);
 CREATE INDEX IF NOT EXISTS idx_testimonials_status ON testimonials(status);
+-- Trip feedback from the /feedback page
+CREATE TABLE IF NOT EXISTS trip_feedback (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  trip TEXT NOT NULL,
+  name TEXT,
+  contact TEXT,
+  overall INTEGER,
+  value_for_money INTEGER,
+  recommend INTEGER,
+  best_moment TEXT,
+  improve TEXT,
+  testimonial_consent TEXT,
+  answers TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_trip_feedback_trip ON trip_feedback (trip);

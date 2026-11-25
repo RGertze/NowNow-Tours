@@ -76,6 +76,11 @@ const Footer: React.FC = () => {
                   Request Tour
                 </Link>
               </li>
+              <li>
+                <Link to="/feedback" className="text-white/70 hover:text-sunset-300 transition-colors duration-300 hover:underline">
+                  Trip Feedback
+                </Link>
+              </li>
             </ul>
           </div>
           
