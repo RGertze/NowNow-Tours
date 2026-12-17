@@ -29,6 +29,11 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-12">
           {/* Brand Section */}
           <div className="text-center lg:text-left">
+            <img
+              src="/images/brand/now-now-logo-white.png"
+              alt="Now Now Tours & Safaris logo"
+              className="w-24 h-auto mb-4 mx-auto lg:mx-0"
+            />
             <h3 className="font-display text-3xl font-semibold text-white mb-4">
               Now Now Tours & Safaris
             </h3>

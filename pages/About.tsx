@@ -5,24 +5,11 @@ import { FaGlobeAfrica, FaShieldAlt, FaDollarSign, FaSuitcase, FaMobileAlt, FaHe
 import benefitsData from '../content/benefits.json';
 
 const Logo: React.FC<{ className?: string; isDark?: boolean }> = ({ className = "w-12 h-12", isDark = false }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
-    <circle cx="100" cy="100" r="95" stroke={isDark ? "#1a1a1a" : "#000000"} strokeWidth="6" />
-    <path d="M 50 100 A 50 50 0 0 1 150 100" stroke={isDark ? "#1a1a1a" : "#000000"} strokeWidth="6" fill="none" strokeLinecap="round" />
-    <g transform="translate(100, 85)">
-      <path d="M -5 -8 L -3 5 L 0 8 L 3 5 L 5 -8" fill={isDark ? "#1a1a1a" : "#000000"} />
-      <path d="M -3 -2 L -20 0 L -3 1" fill={isDark ? "#1a1a1a" : "#000000"} />
-      <path d="M 3 -2 L 20 0 L 3 1" fill={isDark ? "#1a1a1a" : "#000000"} />
-      <path d="M 0 5 L -2 12 L 0 10 L 2 12" fill={isDark ? "#1a1a1a" : "#000000"} />
-    </g>
-    <text x="45" y="95" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="bold" fill={isDark ? "#1a1a1a" : "#000000"} textAnchor="middle" letterSpacing="1">Now</text>
-    <text x="155" y="95" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="bold" fill={isDark ? "#1a1a1a" : "#000000"} textAnchor="middle" letterSpacing="1">Now</text>
-    <defs>
-      <path id="bottomArc" d="M 50 100 A 50 50 0 0 0 150 100" fill="none" />
-    </defs>
-    <text fill={isDark ? "#1a1a1a" : "#000000"} fontSize="13" fontWeight="bold" letterSpacing="0.5" fontFamily="Arial, sans-serif">
-      <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">TOURS &amp; SAFARIS</textPath>
-    </text>
-  </svg>
+  <img
+    src={isDark ? '/images/brand/now-now-logo.png' : '/images/brand/now-now-logo-white.png'}
+    alt="Now Now Tours & Safaris logo"
+    className={`${className} object-contain`}
+  />
 );
 
 const AboutPage: React.FC = () => {

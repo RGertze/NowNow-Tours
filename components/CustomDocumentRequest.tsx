@@ -226,10 +226,10 @@ const CustomDocumentRequest: React.FC<CustomDocumentRequestProps> = ({ isOpen, o
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white"
                   >
                     <option value="">Select destination</option>
-                    <option value="zanzibar">Zanzibar Getaway, Tanzania - N$ 21,800 pp</option>
-                    <option value="cape-town">Cape Town Adventure, South Africa - N$ 6,800 pp</option>
-                    <option value="lubango">Lubango Wonders, Angola - N$ 5,200 pp</option>
-                    <option value="victoria-falls">Victoria Falls, Zambia - N$ 7,500 pp</option>
+                    <option value="zanzibar">Zanzibar Getaway, Tanzania - N$ 27,300 pp</option>
+                    <option value="cape-town">Cape Town Adventure, South Africa - N$ 7,500 pp</option>
+                    <option value="lubango">Lubango Wonders, Angola - N$ 6,000 pp</option>
+                    <option value="victoria-falls">Victoria Falls, Zambia - N$ 8,600 pp</option>
                     <option value="multi-destination">Multi-destination tour</option>
                     <option value="custom">Custom destination</option>
                   </select>

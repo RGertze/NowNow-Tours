@@ -46,7 +46,7 @@ const categorizeTour = (tour: Tour): string[] => {
   if (name.includes('adventure') || name.includes('falls') || name.includes('highlands') || desc.includes('mountain')) {
     categories.push('adventure');
   }
-  if (name.includes('luxury') || name.includes('retreat') || dest.includes('maldives') || tour.priceRange.includes('54,300')) {
+  if (name.includes('luxury') || name.includes('retreat') || dest.includes('maldives') || tour.priceRange.includes('59,500')) {
     categories.push('luxury');
   }
   

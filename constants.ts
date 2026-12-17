@@ -22,8 +22,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Tanzania',
     description: 'Relax on the pristine white-sand beaches of the Spice Islands. Explore historic Stone Town and swim with turtles.',
     itinerary: ['Return ticket from Windhoek to Zanzibar', 'Boat Trip', 'Dolphin Snorkel'],
-    priceRange: 'N$ 24,800 pp · N$ 2,500.00 Non-Refundable Deposit',
-    upcomingDates: ['30 Jun - 06 Jul', '13 - 19 Dec'],
+    priceRange: 'N$ 27,300 pp · N$ 2,500.00 Non-Refundable Deposit',
+    upcomingDates: ['09 - 15 Jul 2027', '15 - 21 Dec 2027'],
   },
   {
     images: [
@@ -37,8 +37,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'South Africa',
     description: 'Experience the vibrant culture and breathtaking landscapes of the Mother City, from Table Mountain to the Cape Winelands.',
     itinerary: ['Table Mountain', 'Daily Breakfast (included)', 'Wine Tasting', 'Soufriere Boat Cruise'],
-    priceRange: 'N$ 7,000 pp · N$ 1,000.00 Non-Refundable Deposit',
-    upcomingDates: ['08 - 13 May', '28 Aug - 02 Sep', '11 - 16 Dec', '30 Dec - 04 Jan 27'],
+    priceRange: 'N$ 7,500 pp · N$ 1,000.00 Non-Refundable Deposit',
+    upcomingDates: ['23 - 28 May 2027', '26 - 31 Aug 2027', '12 - 17 Dec 2027', '30 Dec 2027 - 04 Jan 2028'],
     extras: { dinner: 'own cost' },
   },
   {
@@ -51,8 +51,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Angola',
     description: 'Discover the raw, untouched beauty of Angola. From the bustling capital Luanda to the stunning Kalandula Falls.',
     itinerary: ['Cristo Rei Miradouro', 'Pulukua Resort', 'Beach Hopping'],
-    priceRange: 'N$ 5,400 pp · N$ 1,000.00 Non-Refundable Deposit',
-    upcomingDates: ['30 Apr - 05 May', '28 Sep - 03 Oct'],
+    priceRange: 'N$ 6,000 pp · N$ 1,000.00 Non-Refundable Deposit',
+    upcomingDates: ['01 - 06 May 2027', '26 Sep - 01 Oct 2027'],
   },
   {
     images: [
@@ -65,8 +65,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Zambia',
     description: 'Experience the awe-inspiring Victoria Falls and the nearby Livingstone attractions for a memorable, water-themed escape.',
     itinerary: ['Day Visit to Victoria Falls', 'Livingstone Waterfront', 'Sunset Cruise (Optional)'],
-    priceRange: 'N$ 7,650 pp · N$ 1,000.00 Non-Refundable Deposit',
-    upcomingDates: ['29 Jun - 05 Jul', '21 - 27 Dec'],
+    priceRange: 'N$ 8,600 pp · N$ 1,000.00 Non-Refundable Deposit',
+    upcomingDates: ['30 Jun - 05 Jul 2027', '18 - 24 Dec 2027'],
   },
   {
     images: [
@@ -79,8 +79,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Lesotho',
     description: 'Snow-sport friendly escape to Afriski and scenic canyon views at Maletsunyane and Maliba Lodge.',
     itinerary: ['Accommodation', 'Round-trip flight', 'Afriski Mountain Resort snow', 'Maletsunyane', 'Daily breakfast', 'Maliba Lodge'],
-    priceRange: 'N$ 13,800 pp · N$ 2,000.00 Non-Refundable Deposit',
-    upcomingDates: ['29 Jul - 04 Aug'],
+    priceRange: 'N$ 14,800 pp · N$ 2,000.00 Non-Refundable Deposit',
+    upcomingDates: ['24 - 30 Jul 2027'],
   },
   {
     images: [
@@ -94,8 +94,8 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Indonesia',
     description: 'Explore temples, waterfalls, and iconic Bali experiences with comfortable stays and local highlights.',
     itinerary: ['Round-trip flight', '5 Nights Accommodation', 'Daily breakfast', 'Tibumana waterfall', 'Lempuyang Temple', 'Bali nest', 'Bali Swings', 'Floating breakfast', 'Ubud Market', 'Clubbing'],
-    priceRange: 'N$ 33,500 pp · N$ 5,000.00 Non-Refundable Deposit',
-    upcomingDates: ['01 - 07 Oct', '01 - 07 Dec'],
+    priceRange: 'N$ 37,500 pp · N$ 5,000.00 Non-Refundable Deposit',
+    upcomingDates: ['03 - 09 Oct 2027'],
   },
   {
     // TODO: placeholder image (borrowed from Cape Town) until real Maldives photos are supplied
@@ -108,7 +108,7 @@ export const TOURS_DATA: Tour[] = [
     destination: 'Maldives',
     description: 'Luxury island escape — more information and packages coming soon.',
     itinerary: ['More info coming soon'],
-    priceRange: 'N$ 54,300 pp · More info coming soon',
+    priceRange: 'N$ 59,500 pp · More info coming soon',
     upcomingDates: [],
   },
 ];
@@ -162,37 +162,37 @@ export const DOWNLOADS_DATA: DownloadableDocument[] = [
   // Trip Brochures
   {
     title: 'Zanzibar Getaway Brochure',
-    description: 'Complete details about our Zanzibar Getaway: itinerary, inclusions, pricing (N$ 24,800 pp), and booking information.',
+    description: 'Complete details about our Zanzibar Getaway: itinerary, inclusions, pricing (N$ 27,300 pp), and booking information.',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
   {
     title: 'Cape Town Adventure Brochure',
-    description: 'Explore the Mother City with this detailed guide. Activities, sights, pricing (N$ 6,800 pp), and travel tips.',
+    description: 'Explore the Mother City with this detailed guide. Activities, sights, pricing (N$ 7,500 pp), and travel tips.',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
   {
     title: 'Lubango Wonders Brochure',
-    description: 'Discover Angola\'s hidden gems. Itinerary, Cristo Rei, Pulukua Resort, pricing (N$ 5,400 pp).',
+    description: 'Discover Angola\'s hidden gems. Itinerary, Cristo Rei, Pulukua Resort, pricing (N$ 6,000 pp).',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
   {
     title: 'Victoria Falls Brochure',
-    description: 'Experience the awe-inspiring Victoria Falls. Activities, Livingstone, pricing (N$ 7,650 pp).',
+    description: 'Experience the awe-inspiring Victoria Falls. Activities, Livingstone, pricing (N$ 8,600 pp).',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
   {
     title: 'Lesotho Highlands Brochure',
-    description: 'Snow, adventure, and scenic beauty. Afriski, Maletsunyane, pricing (N$ 13,800 pp).',
+    description: 'Snow, adventure, and scenic beauty. Afriski, Maletsunyane, pricing (N$ 14,800 pp).',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
   {
     title: 'Bali Cultural & Adventure Brochure',
-    description: 'Temples, waterfalls, and island magic. 5-night package, full itinerary, pricing (N$ 33,500 pp).',
+    description: 'Temples, waterfalls, and island magic. 5-night package, full itinerary, pricing (N$ 37,500 pp).',
     fileUrl: '#',
     category: 'Trip Brochure',
   },
@@ -220,7 +220,7 @@ export const DOWNLOADS_DATA: DownloadableDocument[] = [
   },
   {
     title: 'Tour Dates Calendar',
-    description: 'Full calendar of all upcoming tour departures for 2025. Plan your adventure now!',
+    description: 'Full calendar of all upcoming tour departures for 2027. Plan your adventure now!',
     fileUrl: '#',
     category: 'Travel Guide',
   },
